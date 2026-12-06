@@ -8,6 +8,7 @@ import { formatDayLabel } from '@/lib/dates';
 import { EMPTY_FILTERS, serializeFilters, type Filters } from '@/lib/filters';
 import { FilterBar } from './filter-bar';
 import { SummaryCards } from './summary-cards';
+import { ChartsLoader } from './charts-loader';
 import { rememberFilters } from './filter-persistence';
 
 const slide = keyframes`
@@ -135,6 +136,8 @@ export function DashboardView({ data }: { data: DashboardData }) {
         horizonDate={data.horizonDate}
         windowDays={data.pendingWindowDays}
       />
+
+      <ChartsLoader months={data.months} industries={data.options.industries} />
     </div>
   );
 }
