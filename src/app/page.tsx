@@ -1,8 +1,7 @@
-export default function HomePage() {
-  return (
-    <main>
-      <h1>BIX Ledger</h1>
-      <p>Financial dashboard.</p>
-    </main>
-  );
+import { redirect } from 'next/navigation';
+import { getSession } from '@/lib/session';
+
+export default async function HomePage() {
+  const session = await getSession();
+  redirect(session ? '/dashboard' : '/login');
 }
