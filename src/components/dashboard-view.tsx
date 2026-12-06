@@ -6,10 +6,11 @@ import styled, { keyframes } from 'styled-components';
 import type { DashboardData } from '@/lib/aggregate';
 import { formatDayLabel } from '@/lib/dates';
 import { EMPTY_FILTERS, serializeFilters, type Filters } from '@/lib/filters';
-import { FilterBar } from './filter-bar';
-import { SummaryCards } from './summary-cards';
 import { ChartsLoader } from './charts-loader';
+import { FilterBar } from './filter-bar';
 import { rememberFilters } from './filter-persistence';
+import { SummaryCards } from './summary-cards';
+import { TransactionTable } from './transaction-table';
 
 const slide = keyframes`
   from { transform: translateX(-120%); }
@@ -50,12 +51,18 @@ const Warning = styled.p`
   color: var(--pending);
 `;
 
+const Results = styled.div<{ $pending: boolean }>`
+  opacity: ${({ $pending }) => ($pending ? 0.62 : 1)};
+  transition: opacity 160ms ease;
+`;
+
 const Progress = styled.div`
   position: sticky;
   top: 0;
   z-index: 25;
   height: 3px;
   overflow: hidden;
+  margin: -28px -32px 18px;
 
   &::before {
     content: '';
@@ -64,6 +71,11 @@ const Progress = styled.div`
     width: 35%;
     background: var(--teal);
     animation: ${slide} 900ms ease-in-out infinite;
+  }
+
+  @media (max-width: 960px) {
+    top: 60px;
+    margin: -20px -16px 16px;
   }
 `;
 
@@ -129,15 +141,23 @@ export function DashboardView({ data }: { data: DashboardData }) {
       {data.invalidRange ? (
         <Warning>The start date is after the end date, so the totals below are empty.</Warning>
       ) : null}
-
-      <SummaryCards
-        summary={data.summary}
-        pendingStart={data.pendingStart}
-        horizonDate={data.horizonDate}
-        windowDays={data.pendingWindowDays}
-      />
-
-      <ChartsLoader months={data.months} industries={data.options.industries} />
+      <Results $pending={pendingNav}>
+        <SummaryCards
+          summary={data.summary}
+          pendingStart={data.pendingStart}
+          horizonDate={data.horizonDate}
+          windowDays={data.pendingWindowDays}
+        />
+        <ChartsLoader months={data.months} industries={data.options.industries} />
+        <TransactionTable
+          rows={data.table.rows}
+          page={data.table.page}
+          pageSize={data.table.pageSize}
+          total={data.table.total}
+          pageCount={data.table.pageCount}
+          onPage={(page) => update({ page }, false)}
+        />
+      </Results>
     </div>
   );
 }
