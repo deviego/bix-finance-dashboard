@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createSessionToken, credentialsMatch, verifySessionToken } from './auth';
 import { safeNextPath } from './navigation';
 
@@ -21,10 +21,49 @@ describe('session token', () => {
 });
 
 describe('credentialsMatch', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('accepts the demo account and rejects a wrong password', () => {
     expect(credentialsMatch('diego.domingues', 'Bix@2026')).toBe(true);
     expect(credentialsMatch('diego.domingues', 'wrong-password')).toBe(false);
     expect(credentialsMatch('someone.else', 'Bix@2026')).toBe(false);
+  });
+
+  it('accepts the reviewer when both credentials are configured', async () => {
+    vi.stubEnv('REVIEWER_USERNAME', 'recruiter');
+    vi.stubEnv('REVIEWER_PASSWORD', 'review-secret');
+
+    expect(credentialsMatch('recruiter', 'review-secret')).toBe(true);
+    expect(credentialsMatch('recruiter', 'wrong-password')).toBe(false);
+    expect(credentialsMatch('diego.domingues', 'review-secret')).toBe(false);
+    expect(credentialsMatch('diego.domingues', 'Bix@2026')).toBe(true);
+
+    const now = Date.parse('2026-12-06T12:00:00Z');
+    const token = await createSessionToken('recruiter', now, 'test-secret');
+    await expect(verifySessionToken(token, now, 'test-secret')).resolves.toMatchObject({
+      sub: 'recruiter',
+    });
+  });
+
+  it('rejects the reviewer when the account is not configured', () => {
+    expect(credentialsMatch('recruiter', 'review-secret')).toBe(false);
+    expect(credentialsMatch('diego.domingues', 'Bix@2026')).toBe(true);
+
+    vi.stubEnv('REVIEWER_USERNAME', '');
+    vi.stubEnv('REVIEWER_PASSWORD', '');
+    expect(credentialsMatch('recruiter', 'review-secret')).toBe(false);
+    expect(credentialsMatch('diego.domingues', 'Bix@2026')).toBe(true);
+
+    vi.stubEnv('REVIEWER_USERNAME', 'recruiter');
+    vi.stubEnv('REVIEWER_PASSWORD', '');
+    expect(credentialsMatch('recruiter', 'review-secret')).toBe(false);
+
+    vi.stubEnv('REVIEWER_USERNAME', '');
+    vi.stubEnv('REVIEWER_PASSWORD', 'review-secret');
+    expect(credentialsMatch('recruiter', 'review-secret')).toBe(false);
+    expect(credentialsMatch('diego.domingues', 'Bix@2026')).toBe(true);
   });
 });
 
