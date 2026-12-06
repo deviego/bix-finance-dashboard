@@ -11,7 +11,17 @@ Financial dashboard for the BIX Tecnologia front-end challenge. It signs a revie
 
 These are the fallbacks in `src/lib/auth.ts`. Override them with `DEMO_USERNAME` and `DEMO_PASSWORD` (see `.env.example`). The sign-in page prints whichever pair is active, and **Fill demo account** copies them into the form.
 
-Set `AUTH_SECRET` to a long random string before deploying. Without it, the session cookie is signed with the development fallback in the source.
+A second account is optional. Set both `REVIEWER_USERNAME` and `REVIEWER_PASSWORD`. There are no fallback values: if either variable is missing or empty, sign-in stays as it is today and only the demo account works. The sign-in page never prints the reviewer pair. The session records the username that signed in (`sub` on the cookie).
+
+| Variable | Role |
+| --- | --- |
+| `DEMO_USERNAME` | Demo username. Falls back to `diego.domingues`. Printed on the sign-in page. |
+| `DEMO_PASSWORD` | Demo password. Falls back to `Bix@2026`. Printed on the sign-in page. |
+| `REVIEWER_USERNAME` | Reviewer username. Used only when `REVIEWER_PASSWORD` is set as well. Not printed on the sign-in page. |
+| `REVIEWER_PASSWORD` | Reviewer password. Used only when `REVIEWER_USERNAME` is set as well. Not printed on the sign-in page. |
+| `AUTH_SECRET` | HMAC key for the session cookie. Without it, the cookie is signed with the development fallback in the source. |
+
+Set `AUTH_SECRET` to a long random string before deploying.
 
 ## How pending is defined
 
@@ -71,7 +81,7 @@ The sidebar exists only in `src/app/dashboard/layout.tsx`. Sign-in uses the root
 
 ### Session
 
-`POST /api/auth/login` checks the demo account and sets `bix_session`. The value is `payload.signature`, HMAC-SHA256 over a base64url JSON body `{ sub, exp }`, expiring after 7 days. The cookie is httpOnly, SameSite=Lax, and Secure in production.
+`POST /api/auth/login` checks the demo account, and the reviewer account when both reviewer variables are set, then sets `bix_session`. The value is `payload.signature`, HMAC-SHA256 over a base64url JSON body `{ sub, exp }`, expiring after 7 days. `sub` is the username that signed in. The cookie is httpOnly, SameSite=Lax, and Secure in production.
 
 `src/middleware.ts` verifies that token before `/dashboard` renders and redirects anonymous requests to `/login?next=...`. The dashboard layout checks the cookie again before any transaction data is read. A bad or expired token is treated as signed out. Login redirects an existing session back to `next` only when that path stays on this origin.
 
@@ -108,13 +118,13 @@ Recharts draws both. The chart bundle is loaded on the client only.
 
 ## Tests
 
-Vitest covers amount parsing, the pending window, filter query round-trips (including names that contain `&`), aggregation (settled vs pending, stacked months, paging), session tokens, and two components: the sign-in form and the summary cards. `src/lib/dataset-file.test.ts` reads `data/transactions.json` and checks the horizon, the row count and the first record so the extract cannot drift unnoticed.
+Vitest covers amount parsing, the pending window, filter query round-trips (including names that contain `&`), aggregation (settled vs pending, stacked months, paging), session tokens, the optional reviewer account, and two components: the sign-in form and the summary cards. `src/lib/dataset-file.test.ts` reads `data/transactions.json` and checks the horizon, the row count and the first record so the extract cannot drift unnoticed.
 
 ## Deploying to Vercel
 
 Import the repository. Framework preset: Next.js. No database and no extra build command.
 
-Set `AUTH_SECRET`, and set `DEMO_USERNAME` / `DEMO_PASSWORD` if they should differ from the fallbacks. The JSON file ships with the deployment and is read from disk at runtime. The first request on a cold instance parses the file; later requests reuse the process cache and the aggregated data cache.
+Set `AUTH_SECRET`, and set `DEMO_USERNAME` / `DEMO_PASSWORD` if they should differ from the fallbacks. Set both `REVIEWER_USERNAME` and `REVIEWER_PASSWORD` to add a second login that the sign-in page does not display. Leave either reviewer variable empty to keep the single demo account. The JSON file ships with the deployment and is read from disk at runtime. The first request on a cold instance parses the file; later requests reuse the process cache and the aggregated data cache.
 
 The app sends `robots: noindex` because the sign-in page shows the demo password.
 
