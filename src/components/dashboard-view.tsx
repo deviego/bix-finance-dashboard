@@ -7,6 +7,7 @@ import type { DashboardData } from '@/lib/aggregate';
 import { formatDayLabel } from '@/lib/dates';
 import { EMPTY_FILTERS, serializeFilters, type Filters } from '@/lib/filters';
 import { FilterBar } from './filter-bar';
+import { SummaryCards } from './summary-cards';
 import { rememberFilters } from './filter-persistence';
 
 const slide = keyframes`
@@ -127,6 +128,13 @@ export function DashboardView({ data }: { data: DashboardData }) {
       {data.invalidRange ? (
         <Warning>The start date is after the end date, so the totals below are empty.</Warning>
       ) : null}
+
+      <SummaryCards
+        summary={data.summary}
+        pendingStart={data.pendingStart}
+        horizonDate={data.horizonDate}
+        windowDays={data.pendingWindowDays}
+      />
     </div>
   );
 }
