@@ -19,6 +19,21 @@ export function getDemoCredentials(): { username: string; password: string } {
   };
 }
 
+function getReviewerCredentials(): { username: string; password: string } | null {
+  const username = process.env.REVIEWER_USERNAME;
+  const password = process.env.REVIEWER_PASSWORD;
+  if (!username || !password) return null;
+  return { username, password };
+}
+
+function accountMatches(
+  username: string,
+  password: string,
+  account: { username: string; password: string },
+): boolean {
+  return safeEqual(username, account.username) && safeEqual(password, account.password);
+}
+
 export function getAuthSecret(): string {
   return process.env.AUTH_SECRET || DEV_SECRET;
 }
@@ -34,8 +49,11 @@ export function sessionCookieOptions(maxAge: number) {
 }
 
 export function credentialsMatch(username: string, password: string): boolean {
-  const demo = getDemoCredentials();
-  return safeEqual(username, demo.username) && safeEqual(password, demo.password);
+  const demoMatches = accountMatches(username, password, getDemoCredentials());
+  const reviewer = getReviewerCredentials();
+  if (!reviewer) return demoMatches;
+  const reviewerMatches = accountMatches(username, password, reviewer);
+  return demoMatches || reviewerMatches;
 }
 
 export async function createSessionToken(
