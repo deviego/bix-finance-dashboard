@@ -1,0 +1,171 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import styled from 'styled-components';
+import { displayName, initials } from '@/lib/display';
+import { HomeIcon, LogoutIcon } from './icons';
+
+const Panel = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+  padding: 24px 18px 20px;
+  color: var(--sidebar-text);
+`;
+
+const Brand = styled.div`
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0 8px;
+`;
+
+const Mark = styled.span`
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #1d334c;
+  color: #f4f0e7;
+  font-family: var(--serif);
+  font-size: 20px;
+`;
+
+const BrandText = styled.div`
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+
+  strong {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 560;
+  }
+
+  span {
+    color: var(--sidebar-muted);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+`;
+
+const Nav = styled.nav`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+`;
+
+const NavLink = styled(Link)<{ $active: boolean }>`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: ${({ $active }) => ($active ? '#f7f4ee' : 'var(--sidebar-text)')};
+  background: ${({ $active }) => ($active ? 'rgba(255, 255, 255, 0.08)' : 'transparent')};
+  box-shadow: ${({ $active }) => ($active ? 'inset 3px 0 0 #7dcec6' : 'none')};
+  transition: background 160ms ease;
+
+  &:hover { background: rgba(255, 255, 255, 0.08); }
+`;
+
+const Spacer = styled.div` flex: 1; `;
+
+const UserBlock = styled.div`
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+
+  strong, span { display: block; }
+  strong { font-size: 14px; }
+  span { color: var(--sidebar-muted); font-size: 12px; }
+`;
+
+const Avatar = styled.span`
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #7dcec6;
+  color: #102033;
+  font-size: 13px;
+  font-weight: 700;
+  flex: none;
+`;
+
+const LogoutButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sidebar-text);
+
+  &:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+  &:disabled { opacity: 0.6; }
+`;
+
+export function SidebarPanel({ username, onNavigate }: { username: string; onNavigate?: () => void }) {
+  const pathname = usePathname();
+  const [busy, setBusy] = useState(false);
+  const name = displayName(username);
+  const home = pathname === '/dashboard';
+
+  async function logout() {
+    setBusy(true);
+    try {
+      const response = await fetch('/api/auth/logout', { method: 'POST' });
+      if (!response.ok) {
+        setBusy(false);
+        return;
+      }
+      window.location.href = '/login';
+    } catch {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Panel>
+      <Brand>
+        <Mark>B</Mark>
+        <BrandText>
+          <strong>BIX Ledger</strong>
+          <span>Tecnologia</span>
+        </BrandText>
+      </Brand>
+      <Nav aria-label="Dashboard">
+        <NavLink href="/dashboard" $active={home} aria-current={home ? 'page' : undefined} onClick={onNavigate}>
+          <HomeIcon />
+          Home
+        </NavLink>
+      </Nav>
+      <Spacer />
+      <UserBlock>
+        <Avatar aria-hidden="true">{initials(name)}</Avatar>
+        <div>
+          <strong>{name}</strong>
+          <span>{username}</span>
+        </div>
+      </UserBlock>
+      <LogoutButton type="button" onClick={logout} disabled={busy}>
+        <LogoutIcon />
+        {busy ? 'Signing out…' : 'Logout'}
+      </LogoutButton>
+    </Panel>
+  );
+}
