@@ -10,8 +10,8 @@ const shimmer = keyframes`
 const Block = styled.div<{ $height: number }>`
   height: ${({ $height }) => $height}px;
   border-radius: 22px;
-  border: 1px solid rgba(17, 17, 17, 0.06);
-  background: linear-gradient(90deg, #ececf1 0%, #f8f8fa 50%, #ececf1 100%);
+  border: 1px solid var(--skeleton-line);
+  background: linear-gradient(90deg, var(--skeleton-from) 0%, var(--skeleton-mid) 50%, var(--skeleton-from) 100%);
   background-size: 200% 100%;
   animation: ${shimmer} 1.2s ease-in-out infinite;
 `;

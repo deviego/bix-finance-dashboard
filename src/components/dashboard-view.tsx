@@ -26,6 +26,8 @@ const Header = styled.header`
   margin-bottom: 18px;
   color: var(--canvas-text);
 
+  @media (min-width: 961px) { padding-right: 56px; }
+
   h1 {
     font-size: clamp(32px, 5vw, 44px);
     font-weight: 600;
@@ -39,14 +41,14 @@ const Eyebrow = styled.p`
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #5b4fd6;
+  color: var(--eyebrow);
   margin-bottom: 8px;
 `;
 
 const Status = styled.span`
   font-size: 13px;
   font-weight: 600;
-  color: #5b4fd6;
+  color: var(--eyebrow);
 `;
 
 const Warning = styled.p`

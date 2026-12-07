@@ -6,6 +6,8 @@ import { useState, type ReactNode } from 'react';
 import styled from 'styled-components';
 import { MenuIcon } from './icons';
 import { SidebarPanel } from './sidebar';
+import { ThemeRoot } from './theme-root';
+import { ThemeToggle } from './theme-toggle';
 
 const Frame = styled.div`
   min-height: 100vh;
@@ -22,12 +24,13 @@ const DesktopSidebar = styled.aside`
   display: flex;
   flex-direction: column;
   background: var(--sidebar);
-  border-right: 1px solid var(--line);
+  border-right: 1px solid var(--sidebar-line);
 
   @media (max-width: 960px) { display: none; }
 `;
 
 const Main = styled.div`
+  position: relative;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -35,22 +38,39 @@ const Main = styled.div`
 `;
 
 const TopBar = styled.header`
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  z-index: 20;
 
   @media (max-width: 960px) {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     position: sticky;
     top: 0;
-    z-index: 20;
     height: 60px;
     padding: 0 16px;
-    background: rgba(246, 246, 248, 0.92);
-    color: var(--ink);
+    justify-content: flex-start;
+    background: var(--topbar);
+    color: var(--canvas-text);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--topbar-line);
   }
+
+  @media (min-width: 961px) {
+    position: absolute;
+    top: 36px;
+    right: 24px;
+  }
+`;
+
+const MobileCluster = styled.div`
+  display: none;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+
+  @media (max-width: 960px) { display: flex; }
 `;
 
 const MenuButton = styled.button`
@@ -114,44 +134,49 @@ const CloseButton = styled.button`
   background: transparent;
   color: var(--sidebar-text);
 
-  &:hover { background: rgba(17, 17, 17, 0.05); }
+  &:hover { background: var(--hover); }
 `;
 
 export function DashboardShell({ username, children }: { username: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <Tooltip.Provider delayDuration={200}>
-      <Frame>
-        <a className="sr-only" href="#content">Skip to content</a>
-        <DesktopSidebar>
-          <SidebarPanel username={username} />
-        </DesktopSidebar>
-        <Dialog.Root open={open} onOpenChange={setOpen}>
-          <Dialog.Portal>
-            <Overlay />
-            <Drawer aria-describedby={undefined}>
-              <CloseRow>
-                <Dialog.Close asChild>
-                  <CloseButton type="button">Close</CloseButton>
-                </Dialog.Close>
-              </CloseRow>
-              <Dialog.Title className="sr-only">Menu</Dialog.Title>
-              <Dialog.Description className="sr-only">Dashboard navigation</Dialog.Description>
-              <SidebarPanel username={username} onNavigate={() => setOpen(false)} />
-            </Drawer>
-          </Dialog.Portal>
-        </Dialog.Root>
-        <Main>
-          <TopBar>
-            <MenuButton type="button" aria-label="Open menu" onClick={() => setOpen(true)}>
-              <MenuIcon />
-            </MenuButton>
-            <TopTitle>BIX Ledger</TopTitle>
-          </TopBar>
-          <Content id="content">{children}</Content>
-        </Main>
-      </Frame>
-    </Tooltip.Provider>
+    <ThemeRoot>
+      <Tooltip.Provider delayDuration={200}>
+        <Frame>
+          <a className="sr-only" href="#content">Skip to content</a>
+          <DesktopSidebar>
+            <SidebarPanel username={username} />
+          </DesktopSidebar>
+          <Dialog.Root open={open} onOpenChange={setOpen}>
+            <Dialog.Portal>
+              <Overlay />
+              <Drawer aria-describedby={undefined}>
+                <CloseRow>
+                  <Dialog.Close asChild>
+                    <CloseButton type="button">Close</CloseButton>
+                  </Dialog.Close>
+                </CloseRow>
+                <Dialog.Title className="sr-only">Menu</Dialog.Title>
+                <Dialog.Description className="sr-only">Dashboard navigation</Dialog.Description>
+                <SidebarPanel username={username} onNavigate={() => setOpen(false)} />
+              </Drawer>
+            </Dialog.Portal>
+          </Dialog.Root>
+          <Main>
+            <TopBar>
+              <MobileCluster>
+                <MenuButton type="button" aria-label="Open menu" onClick={() => setOpen(true)}>
+                  <MenuIcon />
+                </MenuButton>
+                <TopTitle>BIX Ledger</TopTitle>
+              </MobileCluster>
+              <ThemeToggle />
+            </TopBar>
+            <Content id="content">{children}</Content>
+          </Main>
+        </Frame>
+      </Tooltip.Provider>
+    </ThemeRoot>
   );
 }

@@ -68,13 +68,13 @@ const NavLink = styled(Link)<{ $active: boolean }>`
   min-height: 44px;
   padding: 0 12px;
   border-radius: 12px;
-  color: ${({ $active }) => ($active ? '#2e2770' : 'var(--sidebar-text)')};
-  background: ${({ $active }) => ($active ? 'var(--teal-soft)' : 'transparent')};
-  box-shadow: ${({ $active }) => ($active ? 'inset 3px 0 0 var(--teal)' : 'none')};
+  color: ${({ $active }) => ($active ? 'var(--nav-active-text)' : 'var(--sidebar-text)')};
+  background: ${({ $active }) => ($active ? 'var(--nav-active-bg)' : 'transparent')};
+  box-shadow: ${({ $active }) => ($active ? 'inset 3px 0 0 var(--nav-active-bar)' : 'none')};
   font-weight: ${({ $active }) => ($active ? 600 : 500)};
   transition: background 160ms ease;
 
-  &:hover { background: ${({ $active }) => ($active ? '#e4dffc' : 'rgba(17, 17, 17, 0.04)')}; }
+  &:hover { background: ${({ $active }) => ($active ? 'var(--nav-active-hover)' : 'var(--hover)')}; }
 `;
 
 const Spacer = styled.div` flex: 1; `;
@@ -91,8 +91,8 @@ const UserBlock = styled.div`
   align-items: center;
   padding: 10px;
   border-radius: 14px;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--user-bg);
+  border: 1px solid var(--user-line);
 `;
 
 const Identity = styled.div`
@@ -143,7 +143,7 @@ const LogoutButton = styled.button`
   color: var(--sidebar-text);
   font-weight: 500;
 
-  &:hover:not(:disabled) { background: rgba(17, 17, 17, 0.04); }
+  &:hover:not(:disabled) { background: var(--hover); }
   &:disabled { opacity: 0.6; }
 `;
 

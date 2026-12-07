@@ -79,6 +79,8 @@ data/transactions.json     the extract, unchanged
 
 The sidebar exists only in `src/app/dashboard/layout.tsx`. Sign-in uses the root layout and has no navigation chrome. Home returns to `/dashboard`. Logout clears the httpOnly session cookie.
 
+A sun or moon button in the dashboard header switches the page between the light theme, which is the default, and the earlier dark canvas. The choice is stored in `localStorage` under `bix-theme`. Sign-in does not read that setting.
+
 ### Session
 
 `POST /api/auth/login` checks the demo account, and the reviewer account when both reviewer variables are set, then sets `bix_session`. The value is `payload.signature`, HMAC-SHA256 over a base64url JSON body `{ sub, exp }`, expiring after 7 days. `sub` is the username that signed in. The cookie is httpOnly, SameSite=Lax, and Secure in production.
