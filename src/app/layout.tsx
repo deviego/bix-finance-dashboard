@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const restoreFilters = `(function(){try{if(location.pathname==='/dashboard'&&!location.search){var s=localStorage.getItem(${JSON.stringify(FILTER_STORAGE_KEY)});var re=${FILTER_QUERY_PATTERN.toString()};if(s&&s.length<${FILTER_QUERY_LIMIT}&&re.test(s))location.replace('/dashboard?'+s);}}catch(e){}})();`;
 
-const restoreTheme = `(function(){try{if(location.pathname==='/dashboard'||location.pathname.indexOf('/dashboard/')===0){if(localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})==='dark')document.documentElement.dataset.theme='dark';}}catch(e){}})();`;
+const restoreTheme = `(function(){try{var dash=location.pathname==='/dashboard'||location.pathname.indexOf('/dashboard/')===0;if(dash&&localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})==='dark')document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

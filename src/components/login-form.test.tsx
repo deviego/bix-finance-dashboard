@@ -10,6 +10,12 @@ afterEach(() => {
 });
 
 describe('LoginForm', () => {
+  it('paints a light page behind the sign-in card', () => {
+    render(<LoginForm demoUsername="diego.domingues" demoPassword="Bix@2026" nextPath="/dashboard" />);
+    expect(getComputedStyle(screen.getByRole('main')).backgroundColor).toBe('rgb(246, 246, 248)');
+    expect(getComputedStyle(screen.getByRole('button', { name: 'Sign in' })).color).toBe('rgb(255, 255, 255)');
+  });
+
   it('fills the demo account', async () => {
     const user = userEvent.setup();
     render(<LoginForm demoUsername="diego.domingues" demoPassword="Bix@2026" nextPath="/dashboard" />);

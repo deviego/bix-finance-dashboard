@@ -8,7 +8,8 @@ const Screen = styled.main`
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 0.95fr);
-  background: #111;
+  background: #f6f6f8;
+  color: #111111;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -16,16 +17,16 @@ const Screen = styled.main`
 `;
 
 const Brand = styled.section`
-  color: rgba(255, 255, 255, 0.92);
+  color: #111111;
   padding: 40px 48px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
   background:
-    radial-gradient(circle at 12% 16%, rgba(184, 176, 255, 0.28), transparent 32%),
-    radial-gradient(circle at 88% 84%, rgba(139, 124, 246, 0.18), transparent 34%),
-    #111;
+    radial-gradient(circle at 14% 12%, rgba(184, 176, 255, 0.55), transparent 34%),
+    radial-gradient(circle at 86% 88%, rgba(139, 124, 246, 0.26), transparent 38%),
+    #f6f6f8;
 
   @media (max-width: 900px) { padding: 28px 20px 8px; }
 `;
@@ -46,6 +47,7 @@ const Mark = styled.span`
   display: grid;
   place-items: center;
   background: linear-gradient(160deg, #b8b0ff 0%, #8b7cf6 100%);
+  color: #fff;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 16px -8px rgba(124, 110, 242, 0.8);
   font-size: 20px;
   font-weight: 600;
@@ -57,14 +59,14 @@ const Title = styled.h1`
   margin-top: 18px;
   font-size: clamp(42px, 5vw, 68px);
   max-width: 11ch;
-  color: #fff;
+  color: #111111;
 `;
 
 const Lead = styled.p`
   margin-top: 16px;
   max-width: 42ch;
   font-size: 18px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(17, 17, 17, 0.62);
 `;
 
 const Stats = styled.dl`
@@ -75,10 +77,10 @@ const Stats = styled.dl`
 
   div {
     padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(17, 17, 17, 0.1);
   }
 
-  dt { color: rgba(255, 255, 255, 0.5); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  dt { color: rgba(17, 17, 17, 0.55); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
   dd { margin: 6px 0 0; font-weight: 600; font-size: 22px; }
 
   @media (max-width: 900px) { margin-bottom: 12px; }
@@ -89,6 +91,9 @@ const Panel = styled.section`
   display: grid;
   place-items: center;
   padding: 32px 20px;
+  background:
+    radial-gradient(circle at 72% 16%, rgba(184, 176, 255, 0.38), transparent 46%),
+    #f6f6f8;
 `;
 
 const Card = styled.form`

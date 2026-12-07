@@ -79,7 +79,7 @@ data/transactions.json     the extract, unchanged
 
 The sidebar exists only in `src/app/dashboard/layout.tsx`. Sign-in uses the root layout and has no navigation chrome. Home returns to `/dashboard`. Logout clears the httpOnly session cookie.
 
-A sun or moon button in the dashboard header switches the page between the light theme, which is the default, and the earlier dark canvas. The choice is stored in `localStorage` under `bix-theme`. Sign-in does not read that setting.
+A sun or moon button in the dashboard header switches the page between the light theme, which is the default, and the earlier dark canvas. The choice is stored in `localStorage` under `bix-theme`. Sign-in stays on the light page and does not read that setting.
 
 ### Session
 
