@@ -21,8 +21,8 @@ import { industryColor } from './palette';
 const Stack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 18px;
+  gap: 14px;
+  margin-top: 14px;
 `;
 
 const Card = styled.section`

@@ -60,9 +60,10 @@ const Hint = styled.p`
 `;
 
 const Note = styled.p`
-  margin-top: 12px;
-  color: var(--ink-soft);
+  margin-top: 10px;
+  color: var(--canvas-muted);
   font-size: 14px;
+  max-width: 78ch;
 `;
 
 const InfoButton = styled.button`

@@ -12,9 +12,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const Section = styled.section`
   width: 100%;
   min-width: 0;
-  display: flex;
-  justify-content: center;
-  margin: 18px 0 4px;
+  margin: 14px 0 0;
 `;
 
 const Card = styled(motion.article)`
@@ -22,11 +20,10 @@ const Card = styled(motion.article)`
   isolation: isolate;
   display: flex;
   width: 100%;
-  max-width: 760px;
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
   overflow: visible;
   border-radius: 22px;
   border: 1px solid var(--line);
@@ -36,9 +33,9 @@ const Card = styled(motion.article)`
   box-shadow: var(--shadow);
 
   @media (min-width: 640px) {
-    gap: 15px;
+    gap: 12px;
     border-radius: 30px;
-    padding: 30px;
+    padding: 24px 30px 22px;
   }
 `;
 
@@ -251,11 +248,11 @@ const Chart = styled.div`
   justify-content: center;
   gap: 4px;
   overflow: visible;
-  padding-top: 48px;
+  padding-top: 44px;
 
   @media (min-width: 640px) {
-    gap: 10px;
-    padding-top: 56px;
+    gap: 12px;
+    padding-top: 48px;
   }
 `;
 
@@ -275,8 +272,8 @@ const Guides = styled.div`
   }
 
   @media (min-width: 640px) {
-    bottom: 28px;
-    height: 173px;
+    bottom: 26px;
+    height: 160px;
   }
 `;
 
@@ -298,9 +295,10 @@ const Column = styled.div<{ $selected: boolean }>`
   &:focus-visible { outline-offset: 4px; }
 
   @media (min-width: 640px) {
-    width: 66px;
-    flex: none;
-    gap: 10px;
+    width: auto;
+    flex: 1 1 0;
+    max-width: 148px;
+    gap: 8px;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -318,8 +316,9 @@ const Plot = styled.span`
   justify-content: center;
 
   @media (min-width: 640px) {
-    height: 173px;
-    width: 66px;
+    height: 160px;
+    width: 100%;
+    max-width: none;
   }
 `;
 
