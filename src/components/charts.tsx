@@ -177,8 +177,8 @@ export function Charts({ months, industries }: { months: MonthPoint[]; industrie
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={rows} stackOffset="sign" margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                     <CartesianGrid stroke="rgba(17,17,17,0.08)" strokeDasharray="4 6" vertical={false} />
-                    <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.45)' }} />
-                    <YAxis width={76} tickFormatter={(value: number) => formatBrlCompact(value)} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.45)' }} />
+                    <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.62)' }} />
+                    <YAxis width={76} tickFormatter={(value: number) => formatBrlCompact(value)} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.62)' }} />
                     <ReferenceLine y={0} stroke="rgba(17,17,17,0.16)" />
                     <Tooltip
                       cursor={{ fill: 'rgba(20, 34, 51, 0.04)' }}
@@ -249,8 +249,8 @@ export function Charts({ months, industries }: { months: MonthPoint[]; industrie
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={balanceRows} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
                     <CartesianGrid stroke="rgba(17,17,17,0.08)" strokeDasharray="4 6" vertical={false} />
-                    <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.45)' }} />
-                    <YAxis width={76} tickFormatter={(value: number) => formatBrlCompact(value)} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.45)' }} />
+                    <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.62)' }} />
+                    <YAxis width={76} tickFormatter={(value: number) => formatBrlCompact(value)} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.62)' }} />
                     <ReferenceLine y={0} stroke="rgba(17,17,17,0.16)" />
                     <Tooltip
                       content={({ active, label }) => {

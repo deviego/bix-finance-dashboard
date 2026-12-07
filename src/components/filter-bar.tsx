@@ -14,7 +14,7 @@ const Wrap = styled.section`
   z-index: 15;
   margin: 0 0 22px;
   padding-bottom: 4px;
-  background: linear-gradient(#111 80%, rgba(17, 17, 17, 0));
+  background: linear-gradient(var(--canvas) 80%, rgba(246, 246, 248, 0));
 
   @media (max-width: 960px) { top: 60px; }
 `;
@@ -89,7 +89,7 @@ const Chips = styled.div`
 `;
 
 const Chip = styled.button`
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--line);
   background: #fff;
   color: var(--ink);
   border-radius: 999px;
@@ -99,7 +99,7 @@ const Chip = styled.button`
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 1px 2px rgba(17, 17, 26, 0.06);
 
   &:hover { background: #f4f4f6; }
 `;

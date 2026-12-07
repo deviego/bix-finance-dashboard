@@ -39,14 +39,14 @@ const Eyebrow = styled.p`
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #c9c2ff;
+  color: #5b4fd6;
   margin-bottom: 8px;
 `;
 
 const Status = styled.span`
   font-size: 13px;
   font-weight: 600;
-  color: #c9c2ff;
+  color: #5b4fd6;
 `;
 
 const Warning = styled.p`

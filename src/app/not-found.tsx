@@ -15,7 +15,7 @@ const Box = styled.main`
 
   h1 { font-size: 48px; }
   p { margin: 10px 0 18px; color: var(--muted); }
-  a { color: #c9c2ff; font-weight: 600; }
+  a { color: #5b4fd6; font-weight: 600; }
 `;
 
 export default function NotFound() {

@@ -22,6 +22,7 @@ const DesktopSidebar = styled.aside`
   display: flex;
   flex-direction: column;
   background: var(--sidebar);
+  border-right: 1px solid var(--line);
 
   @media (max-width: 960px) { display: none; }
 `;
@@ -45,10 +46,10 @@ const TopBar = styled.header`
     z-index: 20;
     height: 60px;
     padding: 0 16px;
-    background: rgba(17, 17, 17, 0.92);
-    color: var(--canvas-text);
+    background: rgba(246, 246, 248, 0.92);
+    color: var(--ink);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--line);
   }
 `;
 
@@ -56,7 +57,7 @@ const MenuButton = styled.button`
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--line-strong);
   background: #fff;
   color: var(--ink);
   display: inline-flex;
@@ -113,7 +114,7 @@ const CloseButton = styled.button`
   background: transparent;
   color: var(--sidebar-text);
 
-  &:hover { background: rgba(255, 255, 255, 0.08); }
+  &:hover { background: rgba(17, 17, 17, 0.05); }
 `;
 
 export function DashboardShell({ username, children }: { username: string; children: ReactNode }) {

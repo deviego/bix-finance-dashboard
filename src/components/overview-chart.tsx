@@ -11,6 +11,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const Section = styled.section`
   width: 100%;
+  max-width: none;
   min-width: 0;
   margin: 14px 0 0;
 `;
@@ -20,9 +21,10 @@ const Card = styled(motion.article)`
   isolation: isolate;
   display: flex;
   width: 100%;
+  max-width: none;
   min-width: 0;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 10px;
   overflow: visible;
   border-radius: 22px;
@@ -218,7 +220,7 @@ const Delta = styled.span<{ $tone: 'up' | 'down' }>`
 
 const Period = styled.span`
   display: none;
-  color: rgba(0, 0, 0, 0.4);
+  color: rgba(17, 17, 17, 0.62);
   font-size: 12px;
   font-weight: 500;
 
@@ -228,7 +230,7 @@ const Period = styled.span`
 const Caption = styled.p`
   margin-top: -4px;
   max-width: 62ch;
-  color: rgba(0, 0, 0, 0.45);
+  color: rgba(17, 17, 17, 0.62);
   font-size: 13px;
   line-height: 1.45;
 `;
@@ -239,7 +241,7 @@ const Chart = styled.div`
   width: 100%;
   min-width: 0;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 4px;
   overflow: visible;
   padding-top: 44px;
@@ -291,7 +293,7 @@ const Column = styled.div<{ $selected: boolean }>`
   @media (min-width: 640px) {
     width: auto;
     flex: 1 1 0;
-    max-width: 148px;
+    max-width: none;
     gap: 8px;
   }
 
@@ -332,14 +334,14 @@ const Bar = styled(motion.span)<{ $active: boolean; $negative: boolean }>`
   background: ${({ $active, $negative }) => {
     if ($negative) return 'linear-gradient(180deg, #fda4af 0%, #fb7185 100%)';
     if ($active) return 'linear-gradient(180deg, #b3a9ff 0%, #8b7cf6 100%)';
-    return 'linear-gradient(180deg, rgba(193, 187, 249, 0.55) 0%, rgba(193, 187, 249, 0.22) 100%)';
+    return 'linear-gradient(180deg, #ddd7ff 0%, #f3f0ff 100%)';
   }};
   box-shadow: ${({ $active, $negative }) => {
     if ($negative) return 'inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 20px -12px rgba(225, 29, 72, 0.55)';
     if ($active) {
-      return 'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -8px 16px -6px rgba(76, 62, 190, 0.45), 0 14px 28px -10px rgba(124, 110, 242, 0.7)';
+      return 'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -8px 16px -6px rgba(76, 62, 190, 0.45), 0 14px 28px -10px rgba(124, 110, 242, 0.55)';
     }
-    return 'inset 0 1px 0 rgba(255, 255, 255, 0.7)';
+    return 'inset 0 0 0 1px rgba(124, 110, 242, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8)';
   }};
 
   @media (min-width: 640px) { border-radius: 15px; }
@@ -455,7 +457,7 @@ const Axis = styled.span<{ $active: boolean }>`
   font-size: 10px;
   font-weight: 500;
   line-height: 1;
-  color: ${({ $active }) => ($active ? '#5b4fd6' : 'rgba(0, 0, 0, 0.4)')};
+  color: ${({ $active }) => ($active ? '#5b4fd6' : 'rgba(17, 17, 17, 0.62)')};
   background: ${({ $active }) => ($active ? '#eeebff' : 'transparent')};
 
   @media (min-width: 640px) { font-size: 12px; }
