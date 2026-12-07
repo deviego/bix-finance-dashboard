@@ -79,6 +79,12 @@ const NavLink = styled(Link)<{ $active: boolean }>`
 
 const Spacer = styled.div` flex: 1; `;
 
+const Account = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
 const UserBlock = styled.div`
   display: flex;
   gap: 10px;
@@ -87,35 +93,55 @@ const UserBlock = styled.div`
   border-radius: 14px;
   background: var(--paper);
   border: 1px solid var(--line);
+`;
 
-  strong, span { display: block; }
-  strong { font-size: 14px; }
-  span { color: var(--sidebar-muted); font-size: 12px; }
+const Identity = styled.div`
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  span {
+    display: block;
+    margin-top: 1px;
+    color: var(--sidebar-muted);
+    font-size: 12px;
+    line-height: 1.3;
+  }
 `;
 
 const Avatar = styled.span`
+  display: flex;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(160deg, #b8b0ff 0%, #8b7cf6 100%);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #4c3ec4;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
 `;
 
 const LogoutButton = styled.button`
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 10px;
   height: 44px;
+  padding: 0 10px;
   border: 0;
   border-radius: 12px;
   background: transparent;
   color: var(--sidebar-text);
+  font-weight: 500;
 
   &:hover:not(:disabled) { background: rgba(17, 17, 17, 0.04); }
   &:disabled { opacity: 0.6; }
@@ -157,17 +183,19 @@ export function SidebarPanel({ username, onNavigate }: { username: string; onNav
         </NavLink>
       </Nav>
       <Spacer />
-      <UserBlock>
-        <Avatar aria-hidden="true">{initials(name)}</Avatar>
-        <div>
-          <strong>{name}</strong>
-          <span>{username}</span>
-        </div>
-      </UserBlock>
-      <LogoutButton type="button" onClick={logout} disabled={busy}>
-        <LogoutIcon />
-        {busy ? 'Signing out…' : 'Logout'}
-      </LogoutButton>
+      <Account>
+        <UserBlock>
+          <Avatar aria-hidden="true">{initials(name)}</Avatar>
+          <Identity>
+            <strong>{name}</strong>
+            <span>{username}</span>
+          </Identity>
+        </UserBlock>
+        <LogoutButton type="button" onClick={logout} disabled={busy}>
+          <LogoutIcon />
+          {busy ? 'Signing out…' : 'Logout'}
+        </LogoutButton>
+      </Account>
     </Panel>
   );
 }
