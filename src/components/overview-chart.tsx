@@ -198,28 +198,22 @@ const Headline = styled.p`
   @media (min-width: 640px) { font-size: 32px; }
 `;
 
-const Delta = styled.span<{ $tone: 'up' | 'down' | 'flat' }>`
+const Delta = styled.span<{ $tone: 'up' | 'down' }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   border-radius: 999px;
-  background: ${({ $tone }) =>
-    $tone === 'down' ? 'rgba(225, 29, 72, 0.1)' : $tone === 'up' ? 'rgba(34, 142, 82, 0.1)' : 'rgba(17, 17, 17, 0.06)'};
+  background: ${({ $tone }) => ($tone === 'down' ? 'rgba(225, 29, 72, 0.1)' : 'rgba(34, 142, 82, 0.1)')};
   padding: 5px 8px 5px 6px;
-  color: ${({ $tone }) => ($tone === 'down' ? '#e11d48' : $tone === 'up' ? '#228e52' : 'rgba(17, 17, 17, 0.55)')};
+  color: ${({ $tone }) => ($tone === 'down' ? '#e11d48' : '#228e52')};
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 0 0 1px
-    ${({ $tone }) =>
-      $tone === 'down' ? 'rgba(225, 29, 72, 0.18)' : $tone === 'up' ? 'rgba(34, 142, 82, 0.18)' : 'rgba(17, 17, 17, 0.08)'};
+  box-shadow: inset 0 0 0 1px ${({ $tone }) => ($tone === 'down' ? 'rgba(225, 29, 72, 0.18)' : 'rgba(34, 142, 82, 0.18)')};
 
-  svg {
-    display: ${({ $tone }) => ($tone === 'flat' ? 'none' : 'block')};
-    transform: ${({ $tone }) => ($tone === 'down' ? 'scaleY(-1)' : 'none')};
-  }
+  svg { transform: ${({ $tone }) => ($tone === 'down' ? 'scaleY(-1)' : 'none')}; }
 `;
 
 const Period = styled.span`
@@ -447,12 +441,12 @@ const TipValue = styled.p`
   }
 `;
 
-const TipChange = styled.em<{ $tone: 'up' | 'down' | 'flat' }>`
+const TipChange = styled.em<{ $tone: 'up' | 'down' }>`
   font-style: normal;
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: ${({ $tone }) => ($tone === 'down' ? '#fb7185' : $tone === 'up' ? '#4ade80' : 'rgba(255, 255, 255, 0.55)')};
+  color: ${({ $tone }) => ($tone === 'down' ? '#fb7185' : '#4ade80')};
 `;
 
 const Axis = styled.span<{ $active: boolean }>`
@@ -519,6 +513,7 @@ export function OverviewChart({ months }: { months: MonthPoint[] }) {
   const active = model.bars.find((bar) => bar.key === activeKey) ?? model.bars.at(-1) ?? null;
   const duration = reduceMotion ? 0 : 0.55;
   const metrics = overviewMetrics();
+  const shownDelta = model.deltaPercent === null ? null : formatDelta(model.deltaPercent);
   const maxAbs = Math.max(...model.bars.map((bar) => Math.abs(bar.valueCents)), 1);
 
   useEffect(() => {
@@ -649,23 +644,23 @@ export function OverviewChart({ months }: { months: MonthPoint[] }) {
               {formatBrl(model.headlineCents)}
             </Headline>
           </AnimatePresence>
-          {model.deltaPercent !== null ? (
+          {shownDelta ? (
             <AnimatePresence mode="wait">
               <Delta
                 key={`${metricId}-delta`}
                 as={motion.span}
-                $tone={formatDelta(model.deltaPercent).tone}
+                $tone={shownDelta.tone}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: reduceMotion ? 0 : 0.28, ease: EASE }}
               >
                 <ArrowIcon />
-                {formatDelta(model.deltaPercent).text}
+                {shownDelta.text}
               </Delta>
             </AnimatePresence>
           ) : null}
-          {model.deltaPercent !== null ? <Period>vs last period</Period> : null}
+          {shownDelta ? <Period>{model.deltaBasis === 'month' ? 'vs prior month' : 'vs last period'}</Period> : null}
         </Figure>
         <Caption>{model.caption}</Caption>
 
@@ -683,7 +678,8 @@ export function OverviewChart({ months }: { months: MonthPoint[] }) {
               const heightPct = bar.valueCents === 0 ? 6 : Math.max(18, (Math.abs(bar.valueCents) / maxAbs) * 100);
               const edge = index === 0 ? 'start' : index === model.bars.length - 1 ? 'end' : 'center';
               const previous = index > 0 ? model.bars[index - 1].valueCents : null;
-              const change = previous === null ? null : percentChange(bar.valueCents, previous);
+              const rawChange = previous === null ? null : percentChange(bar.valueCents, previous);
+              const change = rawChange === null ? null : formatDelta(rawChange);
               return (
                 <Column
                   key={bar.key}
@@ -735,7 +731,7 @@ export function OverviewChart({ months }: { months: MonthPoint[] }) {
                                 </TipMonth>
                                 <TipValue>
                                   <strong>{formatBrl(bar.valueCents)}</strong>
-                                  {change !== null ? <TipChange $tone={formatDelta(change).tone}>{formatDelta(change).text}</TipChange> : null}
+                                  {change ? <TipChange $tone={change.tone}>{change.text}</TipChange> : null}
                                 </TipValue>
                               </Tip>
                             </motion.div>

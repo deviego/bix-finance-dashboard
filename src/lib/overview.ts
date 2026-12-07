@@ -17,6 +17,7 @@ export type OverviewModel = {
   caption: string;
   headlineCents: number;
   deltaPercent: number | null;
+  deltaBasis: 'period' | 'month' | null;
   truncated: boolean;
   bars: OverviewBar[];
 };
@@ -35,10 +36,12 @@ function monthDate(month: string): Date {
   return new Date(Date.UTC(year, monthNumber - 1, 1));
 }
 
-export function formatDelta(value: number): { text: string; tone: 'up' | 'down' | 'flat' } {
+/** Null when the change would render as 0%, which reads as a missing figure. */
+export function formatDelta(value: number): { text: string; tone: 'up' | 'down' } | null {
+  if (!Number.isFinite(value)) return null;
   const digits = Math.abs(value) >= 100 ? 0 : 1;
   const rounded = Number(value.toFixed(digits));
-  if (rounded === 0) return { text: `${(0).toFixed(digits)}%`, tone: 'flat' };
+  if (rounded === 0) return null;
   const body = Math.abs(rounded).toFixed(digits);
   return rounded > 0 ? { text: `+${body}%`, tone: 'up' } : { text: `-${body}%`, tone: 'down' };
 }
@@ -66,6 +69,37 @@ function barValue(month: MonthPoint, id: OverviewMetricId): number {
   return month.cumulativeSettledCents;
 }
 
+function headlineFor(rows: MonthPoint[], id: OverviewMetricId): number {
+  if (rows.length === 0) return 0;
+  if (id === 'balance') return barValue(rows[rows.length - 1], id);
+  return rows.reduce((sum, row) => sum + barValue(row, id), 0);
+}
+
+function visibleDelta(percent: number | null): number | null {
+  if (percent === null || formatDelta(percent) === null) return null;
+  return percent;
+}
+
+function deltaFor(
+  months: MonthPoint[],
+  windowLength: number,
+  id: OverviewMetricId,
+): { percent: number; basis: 'period' | 'month' } | null {
+  if (windowLength > 0 && months.length >= windowLength * 2) {
+    const current = headlineFor(months.slice(-windowLength), id);
+    const previous = headlineFor(months.slice(-windowLength * 2, -windowLength), id);
+    const percent = visibleDelta(percentChange(current, previous));
+    if (percent !== null) return { percent, basis: 'period' };
+  }
+  if (months.length >= 2) {
+    const current = barValue(months[months.length - 1], id);
+    const previous = barValue(months[months.length - 2], id);
+    const percent = visibleDelta(percentChange(current, previous));
+    if (percent !== null) return { percent, basis: 'month' };
+  }
+  return null;
+}
+
 function captionFor(id: OverviewMetricId, truncated: boolean): string {
   const scope = truncated ? `Latest ${OVERVIEW_MONTH_LIMIT} months in this filter. ` : '';
   if (id === 'income') return `${scope}Bars are monthly deposits, including pending. The figure is their total.`;
@@ -88,21 +122,16 @@ export function buildOverview(months: MonthPoint[], id: OverviewMetricId): Overv
     };
   });
 
-  const headlineCents =
-    id === 'balance'
-      ? (bars.at(-1)?.valueCents ?? 0)
-      : bars.reduce((sum, bar) => sum + bar.valueCents, 0);
-
-  const last = bars.at(-1);
-  const previous = bars.at(-2);
-  const deltaPercent = last && previous ? percentChange(last.valueCents, previous.valueCents) : null;
+  const headlineCents = headlineFor(rows, id);
+  const delta = deltaFor(months, rows.length, id);
 
   return {
     id,
     label: METRIC_LABEL[id],
     caption: captionFor(id, truncated),
     headlineCents,
-    deltaPercent,
+    deltaPercent: delta?.percent ?? null,
+    deltaBasis: delta?.basis ?? null,
     truncated,
     bars,
   };

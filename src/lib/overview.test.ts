@@ -15,9 +15,9 @@ function month(monthKey: string, income: number, expense: number, settled: numbe
 }
 
 describe('formatDelta', () => {
-  it('does not render a signed zero', () => {
-    expect(formatDelta(-0.04)).toEqual({ text: '0.0%', tone: 'flat' });
-    expect(formatDelta(0)).toEqual({ text: '0.0%', tone: 'flat' });
+  it('hides a change that would render as zero', () => {
+    expect(formatDelta(-0.04)).toBeNull();
+    expect(formatDelta(0)).toBeNull();
   });
 
   it('keeps a real decline and a large gain', () => {
@@ -50,6 +50,7 @@ describe('buildOverview', () => {
     expect(income.headlineCents).toBe(3300);
     expect(income.bars.map((bar) => bar.valueCents)).toEqual([100, 200, 1000, 2000]);
     expect(income.deltaPercent).toBe(100);
+    expect(income.deltaBasis).toBe('month');
     expect(income.truncated).toBe(false);
     expect(income.bars[0].label).toBe('Jun 22');
     expect(income.bars[3].full).toBe('April 2023');
@@ -73,6 +74,34 @@ describe('buildOverview', () => {
     expect(overview.bars[0].key).toBe('2023-04');
     expect(overview.bars.at(-1)?.key).toBe('2023-12');
     expect(overview.bars[0].label).toBe('Apr');
+  });
+
+  it('compares the visible window with the previous window of the same length', () => {
+    const series = Array.from({ length: 18 }, (_, index) => {
+      const date = new Date(Date.UTC(2022, index, 1));
+      const key = `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
+      const income = index < 9 ? 1000 : 1500;
+      return month(key, income, 100, income, (index + 1) * 1000);
+    });
+    const income = buildOverview(series, 'income');
+    expect(income.truncated).toBe(true);
+    expect(income.headlineCents).toBe(1500 * 9);
+    expect(income.deltaBasis).toBe('period');
+    expect(income.deltaPercent).toBe(50);
+
+    const balance = buildOverview(series, 'balance');
+    expect(balance.deltaBasis).toBe('period');
+    expect(balance.headlineCents).toBe(18000);
+    expect(balance.deltaPercent).toBe(100);
+  });
+
+  it('hides a delta that rounds to zero', () => {
+    const series = [
+      month('2023-10', 10000, 100, 9900, 9900),
+      month('2023-11', 10001, 100, 9901, 19801),
+    ];
+    expect(buildOverview(series, 'income').deltaPercent).toBeNull();
+    expect(buildOverview(series, 'income').deltaBasis).toBeNull();
   });
 
   it('has no delta when fewer than two months match', () => {
