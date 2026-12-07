@@ -5,8 +5,10 @@ import { Button } from '@/components/ui';
 
 const Box = styled.section`
   background: var(--card);
+  color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   padding: 24px;
   max-width: 520px;
 

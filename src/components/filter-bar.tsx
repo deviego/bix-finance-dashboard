@@ -14,7 +14,7 @@ const Wrap = styled.section`
   z-index: 15;
   margin: 0 0 22px;
   padding-bottom: 4px;
-  background: linear-gradient(var(--paper) 80%, rgba(244, 240, 231, 0));
+  background: linear-gradient(#111 80%, rgba(17, 17, 17, 0));
 
   @media (max-width: 960px) { top: 60px; }
 `;
@@ -29,6 +29,7 @@ const MobileRow = styled.div`
 
 const Panel = styled.div<{ $open: boolean }>`
   background: var(--card);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -88,16 +89,19 @@ const Chips = styled.div`
 `;
 
 const Chip = styled.button`
-  border: 1px solid var(--line-strong);
-  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #fff;
+  color: var(--ink);
   border-radius: 999px;
   padding: 6px 10px;
   font-size: 13px;
+  font-weight: 500;
   display: inline-flex;
   gap: 6px;
   align-items: center;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.6);
 
-  &:hover { background: var(--paper-deep); }
+  &:hover { background: #f4f4f6; }
 `;
 
 export function FilterBar({

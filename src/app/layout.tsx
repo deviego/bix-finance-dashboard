@@ -1,19 +1,13 @@
 import type { Metadata } from 'next';
-import { Fraunces, IBM_Plex_Mono, Outfit } from 'next/font/google';
+import { IBM_Plex_Mono, Montserrat } from 'next/font/google';
 import Script from 'next/script';
 import StyledComponentsRegistry from '@/components/registry';
 import { FILTER_QUERY_LIMIT, FILTER_QUERY_PATTERN, FILTER_STORAGE_KEY } from '@/lib/filters';
 
-const outfit = Outfit({
+const montserrat = Montserrat({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-});
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-fraunces',
 });
 
 const mono = IBM_Plex_Mono({
@@ -37,7 +31,7 @@ const restoreFilters = `(function(){try{if(location.pathname==='/dashboard'&&!lo
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${outfit.className} ${fraunces.variable} ${mono.variable}`}>
+      <body className={`${montserrat.className} ${mono.variable}`}>
         <Script id="bix-restore-filters" strategy="beforeInteractive">
           {restoreFilters}
         </Script>

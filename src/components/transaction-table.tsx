@@ -9,10 +9,13 @@ import { stateLabel } from '@/lib/states';
 const Card = styled.section`
   margin-top: 16px;
   background: var(--card);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 18px 18px 14px;
+  padding: 16px;
+
+  @media (min-width: 640px) { padding: 24px; }
 `;
 
 const Heading = styled.div`
@@ -22,7 +25,7 @@ const Heading = styled.div`
   align-items: end;
   margin-bottom: 14px;
 
-  h2 { font-size: 28px; }
+  h2 { font-size: 20px; font-weight: 600; }
   p { color: var(--muted); font-size: 14px; }
 `;
 
@@ -56,7 +59,7 @@ const Table = styled.table`
   }
 
   tbody tr { transition: background 140ms ease; }
-  tbody tr:hover td { background: #f7f3ea; }
+  tbody tr:hover td { background: #fafafa; }
 `;
 
 const Amount = styled.span<{ $type: 'deposit' | 'withdraw' }>`
@@ -93,7 +96,7 @@ const Item = styled.li`
   display: grid;
   gap: 6px;
 
-  &:hover { background: #f7f3ea; }
+  &:hover { background: #fafafa; }
 `;
 
 const ItemTop = styled.div`
@@ -130,7 +133,7 @@ const PageButton = styled.button<{ $current?: boolean }>`
   border-radius: 10px;
   border: 1px solid ${({ $current }) => ($current ? 'var(--teal)' : 'var(--line-strong)')};
   background: ${({ $current }) => ($current ? 'var(--teal)' : 'transparent')};
-  color: ${({ $current }) => ($current ? '#f7fffd' : 'var(--ink)')};
+  color: ${({ $current }) => ($current ? '#fff' : 'var(--ink)')};
   font-weight: 600;
 
   &:hover:not(:disabled) {

@@ -10,7 +10,7 @@ import { SidebarPanel } from './sidebar';
 const Frame = styled.div`
   min-height: 100vh;
   display: flex;
-  background: var(--paper);
+  background: var(--canvas);
 `;
 
 const DesktopSidebar = styled.aside`
@@ -45,9 +45,10 @@ const TopBar = styled.header`
     z-index: 20;
     height: 60px;
     padding: 0 16px;
-    background: rgba(244, 240, 231, 0.92);
+    background: rgba(17, 17, 17, 0.92);
+    color: var(--canvas-text);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 `;
 
@@ -55,8 +56,9 @@ const MenuButton = styled.button`
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  border: 1px solid var(--line-strong);
-  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #fff;
+  color: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -68,17 +70,17 @@ const TopTitle = styled.span`
 `;
 
 const Content = styled.div`
-  padding: 28px 32px 48px;
+  padding: 40px 24px 56px;
 
-  @media (max-width: 960px) {
-    padding: 20px 16px 32px;
+  @media (max-width: 639px) {
+    padding: 24px 12px 40px;
   }
 `;
 
 const Overlay = styled(Dialog.Overlay)`
   position: fixed;
   inset: 0;
-  background: rgba(18, 32, 51, 0.46);
+  background: rgba(0, 0, 0, 0.55);
   z-index: 40;
 `;
 

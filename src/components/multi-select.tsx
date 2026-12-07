@@ -19,10 +19,10 @@ const Trigger = styled.button`
   gap: 8px;
   text-align: left;
 
-  &:hover { border-color: #c9bba4; }
+  &:hover { border-color: #9a92e2; }
   &[data-state='open'] {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(14, 110, 104, 0.16);
+    border-color: #9a92e2;
+    box-shadow: 0 0 0 3px rgba(194, 188, 250, 0.45);
   }
 
   span {
@@ -36,6 +36,7 @@ const Content = styled(Popover.Content)`
   width: var(--radix-popover-trigger-width);
   min-width: 240px;
   background: var(--card);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: var(--shadow);

@@ -15,20 +15,20 @@ const Grid = styled.section`
   @media (max-width: 640px) { grid-template-columns: 1fr; }
 `;
 
-const Card = styled.article<{ $tone: 'income' | 'expense' | 'pending' | 'balance' }>`
+const Card = styled.article`
   background: var(--card);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 16px 16px 14px;
-  border-top: 4px solid
-    ${({ $tone }) =>
-      $tone === 'income' ? 'var(--income)' : $tone === 'expense' ? 'var(--expense)' : $tone === 'pending' ? 'var(--gold)' : 'var(--teal)'};
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  padding: 16px;
+  min-width: 0;
+  container-type: inline-size;
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 36px rgba(20, 34, 51, 0.08);
+  @media (min-width: 640px) { padding: 22px; }
+  @media (hover: hover) and (pointer: fine) {
+    transition: transform 180ms ease;
+    &:hover { transform: translateY(-2px); }
   }
 `;
 
@@ -37,25 +37,20 @@ const LabelRow = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.62);
+  font-size: 14px;
+  font-weight: 500;
 `;
 
-const Value = styled.p<{ $tone: 'income' | 'expense' | 'pending' | 'balance'; $negative?: boolean }>`
+const Value = styled.p<{ $negative?: boolean }>`
   margin-top: 10px;
-  font-family: var(--serif);
-  font-size: clamp(28px, 3vw, 36px);
+  min-width: 0;
+  font-size: clamp(18px, 11cqi, 30px);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
-  color: ${({ $tone, $negative }) => {
-    if ($tone === 'balance') return $negative ? 'var(--expense)' : 'var(--ink)';
-    if ($tone === 'income') return 'var(--income)';
-    if ($tone === 'expense') return 'var(--expense)';
-    return 'var(--pending)';
-  }};
+  line-height: 1.15;
+  color: ${({ $negative }) => ($negative ? 'var(--expense)' : 'var(--ink)')};
 `;
 
 const Hint = styled.p`
@@ -86,8 +81,8 @@ const InfoButton = styled.button`
 
 const Tip = styled(Tooltip.Content)`
   max-width: 260px;
-  background: var(--ink);
-  color: #f7f4ee;
+  background: #1c1c22;
+  color: #fff;
   border-radius: 10px;
   padding: 8px 10px;
   font-size: 13px;
@@ -106,7 +101,7 @@ function InfoTip({ label, text }: { label: string; text: string }) {
       <Tooltip.Portal>
         <Tip side="top" sideOffset={8}>
           {text}
-          <Tooltip.Arrow fill="#142233" />
+          <Tooltip.Arrow fill="#1c1c22" />
         </Tip>
       </Tooltip.Portal>
     </Tooltip.Root>
@@ -130,39 +125,39 @@ export function SummaryCards({
     <Tooltip.Provider delayDuration={180}>
       <div>
         <Grid aria-label="Summary">
-          <Card $tone="income">
+          <Card>
             <LabelRow>
               Settled income
               <InfoTip label="About settled income" text="Deposits outside the pending window." />
             </LabelRow>
-            <Value $tone="income">{formatBrl(summary.incomeCents)}</Value>
+            <Value>{formatBrl(summary.incomeCents)}</Value>
             <Hint>Deposits that have settled</Hint>
           </Card>
-          <Card $tone="expense">
+          <Card>
             <LabelRow>
               Settled expenses
               <InfoTip label="About settled expenses" text="Withdrawals outside the pending window." />
             </LabelRow>
-            <Value $tone="expense">{formatBrl(summary.expenseCents)}</Value>
+            <Value>{formatBrl(summary.expenseCents)}</Value>
             <Hint>Withdrawals that have settled</Hint>
           </Card>
-          <Card $tone="pending">
+          <Card>
             <LabelRow>
               Pending
               <InfoTip label="How pending is defined" text={pendingCopy} />
             </LabelRow>
-            <Value $tone="pending">{formatBrl(summary.pendingCents)}</Value>
+            <Value>{formatBrl(summary.pendingCents)}</Value>
             <Hint>
               {summary.pendingCount.toLocaleString('en-US')}{' '}
               {summary.pendingCount === 1 ? 'transaction' : 'transactions'}
             </Hint>
           </Card>
-          <Card $tone="balance">
+          <Card>
             <LabelRow>
               Balance
               <InfoTip label="About balance" text="Settled income minus settled expenses. Pending amounts are withheld." />
             </LabelRow>
-            <Value $tone="balance" $negative={summary.balanceCents < 0}>
+            <Value $negative={summary.balanceCents < 0}>
               {formatBrl(summary.balanceCents)}
             </Value>
             <Hint>{summary.settledCount.toLocaleString('en-US')} settled transactions</Hint>

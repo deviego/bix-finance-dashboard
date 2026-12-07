@@ -30,10 +30,11 @@ const Mark = styled.span`
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: #1d334c;
-  color: #f4f0e7;
-  font-family: var(--serif);
-  font-size: 20px;
+  background: linear-gradient(160deg, #b8b0ff 0%, #8b7cf6 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 16px -8px rgba(124, 110, 242, 0.8);
 `;
 
 const BrandText = styled.div`
@@ -42,9 +43,8 @@ const BrandText = styled.div`
   line-height: 1.15;
 
   strong {
-    font-family: var(--serif);
-    font-size: 18px;
-    font-weight: 560;
+    font-size: 16px;
+    font-weight: 600;
   }
 
   span {
@@ -68,9 +68,9 @@ const NavLink = styled(Link)<{ $active: boolean }>`
   min-height: 44px;
   padding: 0 12px;
   border-radius: 12px;
-  color: ${({ $active }) => ($active ? '#f7f4ee' : 'var(--sidebar-text)')};
-  background: ${({ $active }) => ($active ? 'rgba(255, 255, 255, 0.08)' : 'transparent')};
-  box-shadow: ${({ $active }) => ($active ? 'inset 3px 0 0 #7dcec6' : 'none')};
+  color: ${({ $active }) => ($active ? '#fff' : 'var(--sidebar-text)')};
+  background: ${({ $active }) => ($active ? 'rgba(139, 124, 246, 0.22)' : 'transparent')};
+  box-shadow: ${({ $active }) => ($active ? 'inset 3px 0 0 #c2bcfa' : 'none')};
   transition: background 160ms ease;
 
   &:hover { background: rgba(255, 255, 255, 0.08); }
@@ -97,8 +97,8 @@ const Avatar = styled.span`
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #7dcec6;
-  color: #102033;
+  background: linear-gradient(160deg, #b8b0ff 0%, #8b7cf6 100%);
+  color: #fff;
   font-size: 13px;
   font-weight: 700;
   flex: none;

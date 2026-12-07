@@ -27,16 +27,19 @@ const Stack = styled.div`
 
 const Card = styled.section`
   background: var(--card);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 18px 18px 12px;
+  padding: 16px;
+
+  @media (min-width: 640px) { padding: 24px; }
 `;
 
 const Heading = styled.div`
   margin-bottom: 8px;
 
-  h2 { font-size: 28px; }
+  h2 { font-size: 20px; font-weight: 600; }
   p { margin-top: 6px; color: var(--muted); font-size: 14px; max-width: 70ch; }
 `;
 
@@ -86,8 +89,8 @@ const Empty = styled.p`
 `;
 
 const Tip = styled.div`
-  background: var(--ink);
-  color: #f6f3ec;
+  background: #1c1c22;
+  color: #fff;
   border-radius: 12px;
   padding: 10px 12px;
   font-size: 12px;
@@ -173,10 +176,10 @@ export function Charts({ months, industries }: { months: MonthPoint[]; industrie
               <Canvas>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={rows} stackOffset="sign" margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid stroke="#e6dfd2" vertical={false} />
-                    <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} tick={{ fontSize: 11, fill: '#5c6b7a' }} />
-                    <YAxis width={76} tickFormatter={(value: number) => formatBrlCompact(value)} tick={{ fontSize: 11, fill: '#5c6b7a' }} />
-                    <ReferenceLine y={0} stroke="#cfc4b2" />
+                    <CartesianGrid stroke="rgba(17,17,17,0.08)" strokeDasharray="4 6" vertical={false} />
+                    <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.45)' }} />
+                    <YAxis width={76} tickFormatter={(value: number) => formatBrlCompact(value)} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.45)' }} />
+                    <ReferenceLine y={0} stroke="rgba(17,17,17,0.16)" />
                     <Tooltip
                       cursor={{ fill: 'rgba(20, 34, 51, 0.04)' }}
                       content={({ active, label }) => {
@@ -245,10 +248,10 @@ export function Charts({ months, industries }: { months: MonthPoint[]; industrie
               <Canvas>
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={balanceRows} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                    <CartesianGrid stroke="#e6dfd2" vertical={false} />
-                    <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} tick={{ fontSize: 11, fill: '#5c6b7a' }} />
-                    <YAxis width={76} tickFormatter={(value: number) => formatBrlCompact(value)} tick={{ fontSize: 11, fill: '#5c6b7a' }} />
-                    <ReferenceLine y={0} stroke="#cfc4b2" />
+                    <CartesianGrid stroke="rgba(17,17,17,0.08)" strokeDasharray="4 6" vertical={false} />
+                    <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.45)' }} />
+                    <YAxis width={76} tickFormatter={(value: number) => formatBrlCompact(value)} tick={{ fontSize: 11, fill: 'rgba(17,17,17,0.45)' }} />
+                    <ReferenceLine y={0} stroke="rgba(17,17,17,0.16)" />
                     <Tooltip
                       content={({ active, label }) => {
                         if (!active || typeof label !== 'string') return null;
@@ -269,9 +272,9 @@ export function Charts({ months, industries }: { months: MonthPoint[]; industrie
                       type="monotone"
                       dataKey="balanceCents"
                       name="Balance"
-                      stroke="#0e6e68"
+                      stroke="#7c6ef2"
                       strokeWidth={2.5}
-                      dot={{ r: 3, fill: '#0e6e68', strokeWidth: 0 }}
+                      dot={{ r: 3, fill: '#7c6ef2', strokeWidth: 0 }}
                       activeDot={{ r: 5 }}
                       isAnimationActive={!reduced}
                     />

@@ -23,32 +23,38 @@ const Header = styled.header`
   gap: 16px;
   align-items: end;
   margin-bottom: 18px;
+  color: var(--canvas-text);
 
-  h1 { font-size: clamp(36px, 5vw, 52px); }
-  p { margin-top: 8px; color: var(--ink-soft); max-width: 68ch; }
+  h1 {
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  p { margin-top: 8px; color: var(--canvas-muted); max-width: 68ch; }
 `;
 
 const Eyebrow = styled.p`
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--teal-deep);
-  margin-bottom: 6px;
+  color: #c9c2ff;
+  margin-bottom: 8px;
 `;
 
 const Status = styled.span`
   font-size: 13px;
-  font-weight: 650;
-  color: var(--teal-deep);
+  font-weight: 600;
+  color: #c9c2ff;
 `;
 
 const Warning = styled.p`
   margin: -6px 0 16px;
   padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--pending-soft);
+  border-radius: 16px;
+  background: #fff;
   color: var(--pending);
+  border: 1px solid var(--line);
 `;
 
 const Results = styled.div<{ $pending: boolean }>`
@@ -62,21 +68,19 @@ const Progress = styled.div`
   z-index: 25;
   height: 3px;
   overflow: hidden;
-  margin: -28px -32px 18px;
+  margin: -40px -24px 18px;
 
   &::before {
     content: '';
     display: block;
     height: 100%;
     width: 35%;
-    background: var(--teal);
+    background: #8b7cf6;
     animation: ${slide} 900ms ease-in-out infinite;
   }
 
-  @media (max-width: 960px) {
-    top: 60px;
-    margin: -20px -16px 16px;
-  }
+  @media (max-width: 960px) { top: 60px; }
+  @media (max-width: 639px) { margin: -24px -12px 16px; }
 `;
 
 export function DashboardView({ data }: { data: DashboardData }) {

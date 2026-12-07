@@ -1,14 +1,14 @@
 export const INDUSTRY_COLORS = [
-  '#0e6e68',
-  '#1f4e89',
-  '#c2513a',
-  '#3e7a4f',
-  '#b5812f',
-  '#6d4c86',
-  '#2f738a',
-  '#8d4e32',
-  '#4d6a4a',
-  '#a33d55',
+  '#7c6ef2',
+  '#228e52',
+  '#e11d48',
+  '#0f766e',
+  '#d97706',
+  '#2563eb',
+  '#db2777',
+  '#4f46e5',
+  '#65a30d',
+  '#b45309',
 ];
 
 export function industryColor(industry: string, industries: string[]): string {

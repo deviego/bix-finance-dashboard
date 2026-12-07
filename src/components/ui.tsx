@@ -5,23 +5,35 @@ import styled from 'styled-components';
 export const Button = styled.button<{ $variant?: 'primary' | 'ghost' }>`
   height: 44px;
   border-radius: 12px;
-  border: 1px solid ${({ $variant }) => ($variant === 'ghost' ? 'var(--line-strong)' : 'transparent')};
-  background: ${({ $variant }) => ($variant === 'ghost' ? 'transparent' : 'var(--teal)')};
-  color: ${({ $variant }) => ($variant === 'ghost' ? 'var(--ink)' : '#f7fffd')};
+  border: 1px solid ${({ $variant }) => ($variant === 'ghost' ? 'var(--line)' : 'transparent')};
+  background: ${({ $variant }) =>
+    $variant === 'ghost'
+      ? '#fff'
+      : 'linear-gradient(180deg, #b3a9ff 0%, #7c6ef2 100%)'};
+  color: ${({ $variant }) => ($variant === 'ghost' ? 'var(--ink)' : '#fff')};
   padding: 0 16px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+  box-shadow: ${({ $variant }) =>
+    $variant === 'ghost'
+      ? 'inset 0 1px 0 #fff, 0 1px 2px rgba(17, 17, 26, 0.05)'
+      : 'inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 16px -8px rgba(124, 110, 242, 0.75)'};
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
 
   &:hover:not(:disabled) {
-    background: ${({ $variant }) => ($variant === 'ghost' ? 'var(--paper-deep)' : 'var(--teal-deep)')};
+    transform: translateY(-1px);
   }
 
-  &:active:not(:disabled) { transform: translateY(1px); }
+  &:active:not(:disabled) { transform: translateY(0); }
   &:disabled { opacity: 0.55; }
+
+  @media (min-width: 640px) { border-radius: 15px; }
+  @media (hover: none) {
+    &:hover:not(:disabled) { transform: none; }
+  }
 `;
 
 export const Field = styled.label`
@@ -44,17 +56,19 @@ export const TextInput = styled.input`
   width: 100%;
   border-radius: 12px;
   border: 1px solid var(--line-strong);
-  background: var(--card);
+  background: #fff;
   padding: 0 12px;
   color: var(--ink);
   color-scheme: light;
 
-  &:hover { border-color: #c9bba4; }
+  &:hover { border-color: #9a92e2; }
   &:focus {
     outline: none;
-    border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(14, 110, 104, 0.16);
+    border-color: #9a92e2;
+    box-shadow: 0 0 0 3px rgba(194, 188, 250, 0.45);
   }
+
+  @media (min-width: 640px) { border-radius: 15px; }
 `;
 
 export const VisuallyHidden = styled.span`
