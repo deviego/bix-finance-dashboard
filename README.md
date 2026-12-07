@@ -61,7 +61,7 @@ cp .env.example .env.local
 
 ## Architecture
 
-Next.js 15 App Router, TypeScript, React Server Components. Styling is styled-components v6. The App Router registry lives in `src/components/registry.tsx`: a client `ServerStyleSheet` plus `useServerInsertedHTML`, which is what the Next.js docs require so client components do not flash unstyled HTML. `compiler.styledComponents` is on in `next.config.ts` so server and client class names match.
+Next.js 15 App Router, TypeScript, React Server Components. Styling is styled-components v6. Type is Montserrat. The overview card uses Framer Motion and turns motion off when `prefers-reduced-motion` is set. The App Router registry lives in `src/components/registry.tsx`: a client `ServerStyleSheet` plus `useServerInsertedHTML`, which is what the Next.js docs require so client components do not flash unstyled HTML. `compiler.styledComponents` is on in `next.config.ts` so server and client class names match.
 
 ```
 src/middleware.ts          session gate and filter cookie
@@ -103,6 +103,7 @@ Three copies keep that choice after a reload or a visit to bare `/dashboard`:
 
 ## Charts
 
+- **Overview.** A white metric card on the dark page. The menu switches income, expenses, and settled balance for the latest nine months in the current filter (or fewer, when the filter is shorter). Income and expenses include pending activity; the balance series is the running settled total, so its headline matches the Balance card when the filter reaches the latest month. Bars grow in on load and again when the metric changes.
 - **Stacked bar, monthly.** Income stacks above zero and expenses stack below zero (`stackOffset="sign"`), one color per industry. Pending activity is included.
 - **Line.** Cumulative settled balance by month. The last point equals the Balance card.
 
