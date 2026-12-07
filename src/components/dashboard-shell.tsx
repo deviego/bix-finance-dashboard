@@ -2,8 +2,9 @@
 
 import * as Dialog from '@radix-ui/react-dialog';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useState, type ReactNode } from 'react';
 import styled from 'styled-components';
+import { applySidebarCollapsed, persistSidebarCollapsed, readSidebarCollapsed } from '@/lib/sidebar-state';
 import { MenuIcon } from './icons';
 import { SidebarPanel } from './sidebar';
 import { ThemeRoot } from './theme-root';
@@ -25,7 +26,11 @@ const DesktopSidebar = styled.aside`
   flex-direction: column;
   background: var(--sidebar);
   border-right: 1px solid var(--sidebar-line);
+  transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1);
 
+  html[data-sidebar='collapsed'] & { width: 76px; }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
   @media (max-width: 960px) { display: none; }
 `;
 
@@ -139,14 +144,27 @@ const CloseButton = styled.button`
 
 export function DashboardShell({ username, children }: { username: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+
+  useLayoutEffect(() => {
+    const stored = readSidebarCollapsed();
+    applySidebarCollapsed(stored);
+    setCollapsed(stored);
+  }, []);
+
+  function toggleSidebar() {
+    const next = !collapsed;
+    persistSidebarCollapsed(next);
+    setCollapsed(next);
+  }
 
   return (
     <ThemeRoot>
       <Tooltip.Provider delayDuration={200}>
         <Frame>
           <a className="sr-only" href="#content">Skip to content</a>
-          <DesktopSidebar>
-            <SidebarPanel username={username} />
+          <DesktopSidebar id="desktop-sidebar">
+            <SidebarPanel username={username} collapsed={collapsed} onToggle={toggleSidebar} />
           </DesktopSidebar>
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Portal>

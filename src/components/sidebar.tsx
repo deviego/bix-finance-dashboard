@@ -1,11 +1,12 @@
 'use client';
 
+import * as Tooltip from '@radix-ui/react-tooltip';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useState, type ReactElement } from 'react';
 import styled from 'styled-components';
 import { displayName, initials } from '@/lib/display';
-import { HomeIcon, LogoutIcon } from './icons';
+import { CollapseIcon, HomeIcon, LogoutIcon } from './icons';
 
 const Panel = styled.div`
   display: flex;
@@ -15,13 +16,59 @@ const Panel = styled.div`
   min-height: 0;
   padding: 24px 18px 20px;
   color: var(--sidebar-text);
+
+  html[data-sidebar='collapsed'] aside & {
+    align-items: center;
+    padding: 16px 10px 16px;
+  }
+`;
+
+const TopRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+
+  html[data-sidebar='collapsed'] aside & {
+    flex-direction: column;
+    justify-content: center;
+  }
+`;
+
+const CollapseButton = styled.button`
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sidebar-text);
+
+  svg { transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1); }
+  html[data-sidebar='collapsed'] aside & svg { transform: scaleX(-1); }
+
+  &:hover { background: var(--hover); }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg { transition: none; }
+  }
 `;
 
 const Brand = styled.div`
   display: flex;
   gap: 12px;
   align-items: center;
+  min-width: 0;
   padding: 0 8px;
+
+  html[data-sidebar='collapsed'] aside & {
+    padding: 0;
+    justify-content: center;
+  }
 `;
 
 const Mark = styled.span`
@@ -40,7 +87,20 @@ const Mark = styled.span`
 const BrandText = styled.div`
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.15;
+
+  html[data-sidebar='collapsed'] aside & {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   strong {
     font-size: 16px;
@@ -75,6 +135,41 @@ const NavLink = styled(Link)<{ $active: boolean }>`
   transition: background 160ms ease;
 
   &:hover { background: ${({ $active }) => ($active ? 'var(--nav-active-hover)' : 'var(--hover)')}; }
+
+  html[data-sidebar='collapsed'] aside & {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+`;
+
+const Label = styled.span`
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+
+  html[data-sidebar='collapsed'] aside & {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+`;
+
+const Tip = styled(Tooltip.Content)`
+  z-index: 70;
+  background: #1c1c22;
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
 `;
 
 const Spacer = styled.div` flex: 1; `;
@@ -83,6 +178,9 @@ const Account = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
+
+  html[data-sidebar='collapsed'] aside & { align-items: center; }
 `;
 
 const UserBlock = styled.div`
@@ -93,10 +191,29 @@ const UserBlock = styled.div`
   border-radius: 14px;
   background: var(--user-bg);
   border: 1px solid var(--user-line);
+
+  html[data-sidebar='collapsed'] aside & {
+    justify-content: center;
+    width: 44px;
+    padding: 4px;
+    gap: 0;
+  }
 `;
 
 const Identity = styled.div`
   min-width: 0;
+
+  html[data-sidebar='collapsed'] aside & {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   strong {
     display: block;
@@ -145,9 +262,40 @@ const LogoutButton = styled.button`
 
   &:hover:not(:disabled) { background: var(--hover); }
   &:disabled { opacity: 0.6; }
+
+  html[data-sidebar='collapsed'] aside & {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    gap: 0;
+  }
 `;
 
-export function SidebarPanel({ username, onNavigate }: { username: string; onNavigate?: () => void }) {
+function RailTip({ label, open, children }: { label: string; open: boolean; children: ReactElement }) {
+  if (!open) return children;
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tip side="right" sideOffset={10}>
+          {label}
+        </Tip>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  );
+}
+
+export function SidebarPanel({
+  username,
+  onNavigate,
+  collapsed = false,
+  onToggle,
+}: {
+  username: string;
+  onNavigate?: () => void;
+  collapsed?: boolean;
+  onToggle?: () => void;
+}) {
   const pathname = usePathname();
   const [busy, setBusy] = useState(false);
   const name = displayName(username);
@@ -169,32 +317,57 @@ export function SidebarPanel({ username, onNavigate }: { username: string; onNav
 
   return (
     <Panel>
-      <Brand>
-        <Mark>B</Mark>
-        <BrandText>
-          <strong>BIX Ledger</strong>
-          <span>Tecnologia</span>
-        </BrandText>
-      </Brand>
+      <TopRow>
+        <Brand>
+          <Mark>B</Mark>
+          <BrandText>
+            <strong>BIX Ledger</strong>
+            <span>Tecnologia</span>
+          </BrandText>
+        </Brand>
+        {onToggle ? (
+          <CollapseButton
+            type="button"
+            aria-expanded={!collapsed}
+            aria-controls="desktop-sidebar"
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            onClick={onToggle}
+          >
+            <CollapseIcon />
+          </CollapseButton>
+        ) : null}
+      </TopRow>
       <Nav aria-label="Dashboard">
-        <NavLink href="/dashboard" $active={home} aria-current={home ? 'page' : undefined} onClick={onNavigate}>
-          <HomeIcon />
-          Home
-        </NavLink>
+        <RailTip label="Home" open={collapsed}>
+          <NavLink
+            href="/dashboard"
+            $active={home}
+            aria-current={home ? 'page' : undefined}
+            aria-label="Home"
+            onClick={onNavigate}
+          >
+            <HomeIcon />
+            <Label>Home</Label>
+          </NavLink>
+        </RailTip>
       </Nav>
       <Spacer />
       <Account>
-        <UserBlock>
-          <Avatar aria-hidden="true">{initials(name)}</Avatar>
-          <Identity>
-            <strong>{name}</strong>
-            <span>{username}</span>
-          </Identity>
-        </UserBlock>
-        <LogoutButton type="button" onClick={logout} disabled={busy}>
-          <LogoutIcon />
-          {busy ? 'Signing out…' : 'Logout'}
-        </LogoutButton>
+        <RailTip label={name} open={collapsed}>
+          <UserBlock>
+            <Avatar aria-hidden="true">{initials(name)}</Avatar>
+            <Identity>
+              <strong>{name}</strong>
+              <span>{username}</span>
+            </Identity>
+          </UserBlock>
+        </RailTip>
+        <RailTip label={busy ? 'Signing out' : 'Logout'} open={collapsed}>
+          <LogoutButton type="button" aria-label={busy ? 'Signing out' : 'Logout'} onClick={logout} disabled={busy}>
+            <LogoutIcon />
+            <Label>{busy ? 'Signing out…' : 'Logout'}</Label>
+          </LogoutButton>
+        </RailTip>
       </Account>
     </Panel>
   );
