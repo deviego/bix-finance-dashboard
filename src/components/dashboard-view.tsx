@@ -9,6 +9,7 @@ import { EMPTY_FILTERS, serializeFilters, type Filters } from '@/lib/filters';
 import { ChartsLoader } from './charts-loader';
 import { FilterBar } from './filter-bar';
 import { rememberFilters } from './filter-persistence';
+import { OverviewChart } from './overview-chart';
 import { SummaryCards } from './summary-cards';
 import { TransactionTable } from './transaction-table';
 
@@ -152,6 +153,7 @@ export function DashboardView({ data }: { data: DashboardData }) {
           horizonDate={data.horizonDate}
           windowDays={data.pendingWindowDays}
         />
+        <OverviewChart months={data.months} />
         <ChartsLoader months={data.months} industries={data.options.industries} />
         <TransactionTable
           rows={data.table.rows}
