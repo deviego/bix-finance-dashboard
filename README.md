@@ -103,7 +103,7 @@ Three copies keep that choice after a reload or a visit to bare `/dashboard`:
 
 ## Charts
 
-- **Overview.** A white metric card on the dark page. The menu switches income, expenses, and settled balance for the latest nine months in the current filter (or fewer, when the filter is shorter). Income and expenses include pending activity; the balance series is the running settled total, so its headline matches the Balance card when the filter reaches the latest month. Bars grow in on load and again when the metric changes.
+- **Overview.** A white metric card, the same width as the summary row. The menu switches income, expenses, and settled balance for the latest nine months in the current filter (or fewer, when the filter is shorter). Income and expenses include pending activity; the balance series is the running settled total, so its headline matches the Balance card when the filter reaches the latest month. The chip compares that window with the previous window of the same length, and is omitted when the change is missing or would display as zero. Bars grow in on load and again when the metric changes.
 - **Stacked bar, monthly.** Income stacks above zero and expenses stack below zero (`stackOffset="sign"`), one color per industry. Pending activity is included.
 - **Line.** Cumulative settled balance by month. The last point equals the Balance card.
 
